@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+        <style>
+            #particles-js {
+                position: fixed;
+                width: 100%;
+                height: 100%;
+                top: 0;
+                left: 0;
+                z-index: -1; /* Indispensable pour être derrière le texte */
+                background-color: #0d1b2a; /* Couleur de fond sombre (bleu nuit) */
+            }
+        </style>
+    </head>
+    <body>
+        <div id="particles-js"></div>
+        <h1
+            style="
+                color: white;
+                position: relative;
+                z-index: 1;
+                text-align: center;
+                margin-top: 50px;
+            "
+        >
+            Bienvenue sur ma page avec un fond animé !
+        </h1>
+        <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+        <script>
+            //Génération du fond
+            particlesJS("particles-js", {
+                particles: {
+                    number: {
+                        value: 80,
+                        density: { enable: true, value_area: 800 },
+                    },
+                    color: {
+                        value: "#ffffff",
+                        random: true,
+                    } /* Couleur des points */,
+                    shape: { type: "circle" },
+                    opacity: { value: 0.5 },
+                    size: { value: 3, random: true },
+                    move: {
+                        enable: true,
+                        speed: 2 /* Vitesse de mouvement */,
+                        direction: "none",
+                        random: false,
+                        straight: false,
+                        out_mode: "out",
+                        bounce: false,
+                    },
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: {
+                        onhover: {
+                            enable: true,
+                            mode: "grab",
+                        } /* Les liens suivent la souris */,
+                        onclick: { enable: true, mode: "push" },
+                    },
+                },
+                retina_detect: true,
+            });
+        </script>
+    </body>
+</html>

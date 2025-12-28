@@ -1,0 +1,98 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello GenController!
+{% endblock %}
+
+{% block body %}
+	<div class="container mt-5">
+		<h1 class="mb-4">Générer un article</h1>
+
+		{{ form_start(form) }}
+
+		<div class="mb-3">
+			{{ form_label(form.subject) }}
+			{{ form_widget(form.subject, { attr: { class: 'form-control' } }) }}
+		</div>
+
+		<div class="row">
+			<div class="col-md-6 mb-3">
+				{{ form_label(form.maxLength) }}
+				{{ form_widget(form.maxLength, { attr: { class: 'form-control' } }) }}
+			</div>
+		</div>
+
+		<button class="btn btn-primary">
+			Générer l’article
+		</button>
+
+		{{ form_end(form) }}
+
+{% if generatedArticle %}
+    <hr>
+    <h3>Résultat</h3>
+    <div class="card mt-3">
+        <div class="card-body">
+            <!-- Barre d'outils Quill -->
+            <div id="toolbar">
+                <button class="ql-bold"></button>
+                <button class="ql-italic"></button>
+                <button class="ql-link"></button>
+                <button class="ql-list" value="ordered"></button>
+                <button class="ql-list" value="bullet"></button>
+            </div>
+
+            <!-- Container Quill -->
+            <div id="editor">
+                {{ generatedArticle|raw }}
+            </div>
+
+            <!-- Boutons Copier / Sauvegarder -->
+            <div class="mt-2">
+                <button class="btn btn-sm btn-primary me-2" onclick="copyQuillContent()">📋 Copier</button>
+                <button class="btn btn-sm btn-success" onclick="saveQuillContent()">💾 Sauvegarder</button>
+            </div>
+        </div>
+    </div>
+{% endif %}
+
+<!-- Quill CSS/JS via CDN -->
+<link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+<script src="https://cdn.quilljs.com/1.3.7/quill.js"></script>
+
+<script>
+    // Initialisation Quill
+    var quill = new Quill('#editor', {
+        theme: 'snow',
+        modules: { toolbar: '#toolbar' }
+    });
+
+    // Copier le contenu HTML dans le presse-papier
+    function copyQuillContent() {
+        const html = quill.root.innerHTML;
+        navigator.clipboard.writeText(html)
+            .then(() => alert('Texte copié dans le presse-papier !'))
+            .catch(err => console.error('Erreur copie :', err));
+    }
+
+    // Sauvegarder le contenu pour l’envoyer au serveur
+    function saveQuillContent() {
+        const html = quill.root.innerHTML;
+
+        // Exemple : envoyer via fetch à un endpoint Symfony
+        fetch('{{ path("save_article") }}', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({article: html})
+        })
+        .then(response => response.json())
+        .then(data => {
+            alert('Article sauvegardé avec succès !');
+            console.log(data);
+        })
+        .catch(err => console.error('Erreur sauvegarde :', err));
+    }
+</script>
+
+
+
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello HomeController!
+{% endblock %}
+
+{% block body %}
+	<div class="container">
+		<h1 class="small-title">Welcome to
+			<br>Purple! 🦑</h1>
+
+		<p>un assistant créatif qui transforme vos idées en contenu prêt à publier.</p>
+		<a href="{{ path('app_gen') }}" class="btn btn-primary">Let's get started!</a>
+	</div>
+{% endblock %}

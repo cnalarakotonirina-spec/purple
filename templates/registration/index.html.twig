@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello RegistrationController!{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <h1>Inscription</h1>
+
+<div class="row">
+    <div class="col-md-6">
+    {{ form_start(registrationForm) }}
+        {{ form_row(registrationForm.email) }}
+        {{ form_row(registrationForm.plainPassword.first) }}
+        {{ form_row(registrationForm.plainPassword.second) }}
+
+        <button class="btn btn-primary mt-3">
+            S’inscrire
+        </button>
+    {{ form_end(registrationForm) }}
+    </div>
+    <div class="col-md-6">
+        <h2>Déjà un compte ?</h2>
+        <p>Si vous avez déjà un compte, vous pouvez vous connecter en cliquant sur le bouton ci-dessous.</p>
+        <a href="#" class="btn btn-secondary">Se connecter</a>
+</div>
+</div>
+{% endblock %}
+

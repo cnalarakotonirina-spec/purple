@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello GenController!
+{% endblock %}
+
+{% block body %}
+	<div class="container mx-auto mt-10 max-w-4xl">
+		<h1 class="text-3xl font-bold mb-6 text-purple-700">
+			Article généré ✨
+		</h1>
+
+		<div class="bg-white p-6 rounded shadow leading-relaxed whitespace-pre-line">
+		{% if generatedArticle %}
+			<hr>
+			<h3>Résultat</h3>
+			<div class="card mt-3">
+				<div class="card-body">
+					<pre style="white-space: pre-wrap;">{{ generatedArticle|raw }}</pre>
+				</div>
+			</div>
+		{% endif %}
+		</div>
+
+		<div class="mt-6 flex gap-4">
+			<a href="{{ path('app_gen') }}" class="btn btn-secondary">
+				Générer un autre article
+			</a>
+		</div>
+	</div>
+{% endblock %}

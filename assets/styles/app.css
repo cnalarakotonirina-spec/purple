@@ -1,3 +1,45 @@
-body {
-    background-color: skyblue;
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 0; /* Place le canevas en arrière-plan mais au-dessus du background */
+    background-color: transparent; /* Laisser transparent pour voir les particules */
+    pointer-events: none; /* Permet d'interagir avec le contenu au-dessus */
+}
+/* Stacking: keep header (and its dropdowns) above page content */
+header,
+.nav,
+.dropdown,
+main,
+footer {
+    position: relative;
+    z-index: 20;
+}
+
+/* Normal page containers sit below header */
+.container {
+    position: relative;
+    z-index: 0 !important;
+}
+
+.small-title {
+    font-size: 7rem;
+    position: relative; /* make z-index effective */
+    z-index: 0;
+}
+
+.btn-primary {
+    background-color: #6f42c1;
+    border-color: #6f42c1;
+    padding: 1rem 2rem;
+    font-size: 2rem;
+}
+
+/* Ensure dropdowns appear above large titles and receive pointer events */
+.dropdown,
+.dropdown-menu {
+    z-index: 2000 !important;
+    pointer-events: auto;
 }
